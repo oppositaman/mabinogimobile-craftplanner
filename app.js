@@ -1036,7 +1036,7 @@
       const tag = r.note ? (NOTE_TAG[r.note] ? `<span class="tag ${NOTE_TAG[r.note][1]}">${NOTE_TAG[r.note][0]}</span>` : '<span class="tag">另一種</span>') : '';
       const label = r.note && NOTE_TAG[r.note] ? r.item : r.name.replace(/（.*）$/, '');
       return `<button type="button" class="rc${n ? ' on' : ''}" data-add="${esc(r.name)}" title="${esc(r.name)}：${esc(Object.keys(r.mats).map(k => k + ' ' + r.mats[k]).join('、'))}">` +
-        tag + (n ? `<span class="cnt">${n}</span>` : '') + tile(r.item, null, '', CAT_OF_RECIPE[r.name].c.id === 'deco' ? 'icons/ui/decobox.png' : '') + `<span class="rn">${esc(label)}</span>` +
+        tag + (n ? `<span class="cnt">${n}</span>` : '') + rtile(r, '') + `<span class="rn">${esc(label)}</span>` +
         ((r.yield || 1) > 1 ? `<span class="y">一次 ${r.yield} 個</span>` : '') + '</button>';
     };
     let html = list.map(card).join('');
@@ -1044,6 +1044,14 @@
     if (all.length > list.length) html += `<button type="button" class="btn more" style="background:var(--teal);color:#c9f2f5;box-shadow:none" data-showall>再顯示 ${all.length - list.length} 樣</button>`;
     $('crCards').innerHTML = html;
   }
+
+  // 製作成品的格子：先用這個配方自己的圖示（同名不同色的橘／粉分開），沒有就用基本名；裝飾再沒有就用箱子
+  // 武器、防具照遊戲畫面的品級光：粉＝史詩、橘＝傳說
+  const rtile = (r, cls) => {
+    const deco = CAT_OF_RECIPE[r.name].c.id === 'deco';
+    const fb = r.name !== r.item ? iconSrc(r.item) : (deco ? 'icons/ui/decobox.png' : '');
+    return `<span class="tile ${r.grade ? 'g-' + r.grade : rarOf(r.item)} ${cls}" title="${esc(r.name)}">${img(iconSrc(r.name), r.item, fb)}</span>`;
+  };
 
   const craftWeight = n => {
     const w = shared.weights || {};
@@ -1063,7 +1071,7 @@
     } else {
       html += names.map(k => {
         const r = RECIPE[k], n = cs.list[k], y = r.yield || 1, where = CAT_OF_RECIPE[k];
-        return `<div class="pick">${tile(r.item, null, 'sm', where.c.id === 'deco' ? 'icons/ui/decobox.png' : '')}<span class="t">${esc(r.name)}<small>${where.c.name}・${where.s.name}${y > 1 ? `・共 ${num(n * y)} 個` : ''}${r.instant ? '・立即製作' : ''}</small></span>` +
+        return `<div class="pick">${rtile(r, 'sm')}<span class="t">${esc(r.name)}<small>${where.c.name}・${where.s.name}${y > 1 ? `・共 ${num(n * y)} 個` : ''}${r.instant ? '・立即製作' : ''}</small></span>` +
           `<span class="stepper"><button type="button" data-dec="${esc(k)}" aria-label="減少">−</button>` +
           `<input type="number" min="0" step="1" inputmode="numeric" data-cnt="${esc(k)}" value="${n}" aria-label="${esc(k)} 次數">` +
           `<button type="button" data-inc="${esc(k)}" aria-label="增加">+</button></span></div>`;
