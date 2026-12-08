@@ -268,8 +268,7 @@
   .cat.on img { filter: none; }
   .cat .cnt { position: absolute; top: 5px; right: 6px; background: var(--accent); color: var(--accent-ink); font-weight: 900; font-size: 12px; border-radius: 8px; padding: 0 6px; z-index: 1; }
   .crfilter { display: grid; gap: 8px; margin-bottom: 12px; }
-  .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
-  .chips::-webkit-scrollbar { display: none; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }  /* 自動換行：全部標籤都看得到、點得到（不用橫向滑動） */
   .chips button { flex: none; min-height: 32px; padding: 4px 13px; border-radius: 999px; border: 1px solid var(--line2); background: #2a2c33; color: #e6e6e6; font-weight: 700; font-size: 14px; }
   .chips button.on { background: #f4f4f4; color: #15161a; }
   .chips:empty { display: none; }
