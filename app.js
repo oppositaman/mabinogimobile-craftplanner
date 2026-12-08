@@ -645,12 +645,21 @@
   const allMaterials = () => uniq(flat(enabledFacs().map(F => { const c = ctxOf(F); return c.raws.concat(c.inters); })));
 
   function updateInvWeight() {
+    // 背包總負重（照遊戲填）＝ 上面列的材料 ＋ 其他東西（做好的成品、裝備、雜物）
     const w = sumWeight(allMaterials());
     const { now, cap } = state.bag;
-    let text = `材料共 ${fmtW(w)} 負重`;
-    if (now != null && now < w - 0.005) text += '，比目前負重還多，請確認數字';
-    else if (now != null && cap) text += `，還能放 ${fmtW(Math.max(0, cap - now))}`;
-    $('invWeight').textContent = text;
+    let html = `<dt>上面列的材料</dt><dd>${fmtW(w)}</dd>`;
+    if (now == null) {
+      html += '<dd class="bad" style="color:var(--muted);font-weight:400">填了背包總負重，就會算出其他東西和還能放多少</dd>';
+    } else if (now < w - 0.005) {
+      html += '<dd class="bad">上面列的材料比背包總負重還重，請確認數字</dd>';
+    } else {
+      html += `<dt>其他東西<small>做好的成品、裝備、雜物等</small></dt><dd>${fmtW(now - w)}</dd>`;
+      html += cap ? `<div class="wtot"><dt>還能放</dt><dd>${fmtW(Math.max(0, cap - now))}</dd></div>`
+        : '<dd class="bad" style="color:var(--muted);font-weight:400">到「設定」填負重上限，就會算出還能放多少</dd>';
+    }
+    $('invWeight').innerHTML = html;
+    $('wCapShow').textContent = cap ? `/ ${Math.round(cap * 100) / 100}` : '';
     updateHeaderWeight();
   }
 
@@ -707,7 +716,7 @@
           }).join('') + '</tbody></table></div>';
       }
     } else {
-      html += '<p class="muted" style="margin:0 0 4px">在「材料」填目前負重、在「設定」填負重上限</p>';
+      html += '<p class="muted" style="margin:0 0 4px">在「材料」填背包總負重、在「設定」填負重上限</p>';
     }
     html += '<h4>每週大約要挖</h4><div class="tablewrap"><table><thead><tr><th>原料</th><th class="num">每週</th><th class="num">負重</th></tr></thead><tbody>' +
       raws.map(r => { const wk = Math.round(perDay[r] * 7); return `<tr><td>${named(r)}</td><td class="num">${num(wk)}</td><td class="num">${fmtW(wk * weightOf(r))}</td></tr>`; }).join('') +
