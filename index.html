@@ -325,6 +325,17 @@
   }
   .cols.empty .card:has(> .guide) { background: radial-gradient(420px 180px at 50% 0, rgba(63,220,212,.14), transparent 70%), var(--panel); }
 
+  /* 斗內按鈕：固定在右下角，瑪奇M 的金色小按鈕；頁面底部多留空間，不會蓋住最後的內容 */
+  .donate { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 20;
+    display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px 9px 12px; border-radius: 999px; text-decoration: none;
+    font-weight: 800; font-size: 14px; color: #2b1d05; background: linear-gradient(180deg, #ffe08a, #f2b93b);
+    border: 1px solid #ffeab0; box-shadow: 0 4px 14px rgba(0,0,0,.45), 0 0 10px rgba(242,185,59,.35); }
+  .donate .cup { font-size: 17px; line-height: 1; }
+  .donate:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .donate:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  body:has(.donate:not([hidden])) .wrap { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+  @media (max-width: 380px) { .donate { padding: 8px 12px 8px 10px; font-size: 13px; } }
+
   /* ---------- 自適應 ---------- */
   /* 小手機：縮一點邊距 */
   @media (max-width: 380px) {
@@ -511,6 +522,13 @@
     </div>
   </div>
 </div>
+
+<!-- 右下角的斗內按鈕：網址填在 DONATE_URL，空的就不顯示 -->
+<a id="donate" class="donate" target="_blank" rel="noopener" hidden><span class="cup" aria-hidden="true">☕</span><span class="txt">請我喝杯咖啡</span></a>
+<script>
+  const DONATE_URL = 'https://p.ecpay.com.tw/B9873BC';
+  if (DONATE_URL) { const a = document.getElementById('donate'); a.href = DONATE_URL; a.hidden = false; }
+</script>
 
 <script src="recipes.js"></script>
 <script src="crafting.js"></script>
