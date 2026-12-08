@@ -40,7 +40,7 @@
     background: linear-gradient(180deg, rgba(18,19,23,.98) 70%, rgba(18,19,23,.85)); backdrop-filter: blur(6px); }
   .titlerow { display: flex; align-items: center; gap: 10px; }
   .titlerow h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: 1px; }
-  .titlerow .back { font-size: 26px; line-height: 1; opacity: .9; }
+  .titlerow .logo { width: 24px; height: 24px; flex: none; opacity: .9; }  /* 只是裝飾的小圖示，不是「上一頁」 */
   .titlerow .wt { margin-left: auto; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 15px; }
   .titlerow .wt img { width: 18px; height: 18px; }
   .titlerow .wt.over { color: var(--warn); }
@@ -366,7 +366,7 @@
     .topbar { display: flex; align-items: center; gap: 18px; }
     .tabs { margin-top: 0; }
     .topbar .titlerow { display: contents; }
-    .topbar .back { order: -1; } .topbar h1 { order: 0; } .topbar .tabs { order: 1; } .topbar .wt { order: 2; margin-left: auto; }
+    .topbar .logo { order: -1; } .topbar h1 { order: 0; } .topbar .tabs { order: 1; } .topbar .wt { order: 2; margin-left: auto; }
   }
   /* 平板橫放、筆電：兩欄 */
   @media (min-width: 960px) {
@@ -392,7 +392,7 @@
 <body>
 <div class="wrap">
   <header class="topbar">
-    <div class="titlerow"><span class="back" aria-hidden="true">‹</span><h1>瑪奇M 生活工坊</h1>
+    <div class="titlerow"><img class="logo" src="icons/ui/craft.png" alt="" aria-hidden="true" onerror="this.remove()"><h1>瑪奇M 生活工坊</h1>
       <span class="wt" id="hdrWeight" hidden><img src="icons/ui/weight.png" alt="負重" onerror="this.remove()"><span></span></span></div>
     <nav class="tabs" id="tabs">
       <button type="button" data-tab="set">① 設定</button>
