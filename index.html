@@ -73,9 +73,18 @@
   .tile .ph { font-size: 18px; font-weight: 800; color: var(--muted); }
   .tile.fine { border-color: rgba(63,207,99,.75); box-shadow: inset 0 0 14px rgba(63,207,99,.45); }
   .tile.rare { border-color: rgba(75,155,255,.8); box-shadow: inset 0 0 14px rgba(75,155,255,.5); }
-  /* 武器、防具的品級：格子直接變粉色（史詩）或橘色（傳說），跟遊戲製作畫面的格子顏色一樣 */
-  .tile.g-epic { background: #c43aa8 !important; border: 2px solid #ff7fe6; }
-  .tile.g-legend { background: #d9731c !important; border: 2px solid #ffb054; }
+  /* 武器、防具的品級：照遊戲製作畫面用程式畫出發光格子（裝備本身不加光）
+     粉＝史詩：鮮豔洋紅、中心白熱光點、往外深紫、亮粉內框；橘＝傳說：中心黃白、往外橘紅、邊緣深紅、亮橘內框 */
+  .tile.g-epic, .tile.g-legend { overflow: hidden; isolation: isolate; border: 0; }
+  .tile.g-epic { background: radial-gradient(circle at 50% 55%, rgba(255,245,253,.95) 0, rgba(255,140,240,.85) 9%, rgba(255,60,220,0) 34%),
+      radial-gradient(circle at 50% 48%, #ff3fe0 0%, #e01ccb 38%, #a50c97 70%, #560a50 100%) !important;
+    box-shadow: inset 0 0 0 2px #ff8ef0, inset 0 0 0 4px rgba(90,5,85,.5), inset 0 0 16px 3px rgba(255,120,240,.45), 0 0 10px rgba(255,40,210,.5); }
+  .tile.g-legend { background: radial-gradient(circle at 54% 56%, rgba(255,252,220,.95) 0, rgba(255,210,90,.85) 9%, rgba(255,150,40,0) 34%),
+      radial-gradient(circle at 50% 50%, #ff8c1f 0%, #ef5e10 40%, #b5340a 72%, #5a1504 100%) !important;
+    box-shadow: inset 0 0 0 2px #ffb860, inset 0 0 0 4px rgba(90,20,4,.5), inset 0 0 16px 3px rgba(255,190,110,.42), 0 0 10px rgba(255,110,20,.5); }
+  .tile.g-epic::after, .tile.g-legend::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+    background: linear-gradient(145deg, rgba(255,255,255,.2) 0, rgba(255,255,255,0) 34%); }
+  .tile.g-epic img, .tile.g-legend img { position: relative; z-index: 2; filter: drop-shadow(0 1px 1px rgba(0,0,0,.55)); }
   .tile.sm { width: 38px; height: 38px; border-radius: 9px; }
   .tile.sm .n { font-size: 12px; }
   .tile.xs { width: 26px; height: 26px; border-radius: 7px; vertical-align: middle; margin-right: 6px; }
