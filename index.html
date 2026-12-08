@@ -289,6 +289,24 @@
   .row2 .it { display: flex; align-items: center; gap: 6px; font-size: 13px; }
   .empty { text-align: center; color: var(--muted); padding: 18px 0; }
 
+  /* 還沒資料：整頁只剩一張置中的引導卡 */
+  .guide { text-align: center; padding: 18px 8px 6px; }
+  .guide .gimgs { display: grid; grid-template-columns: repeat(6, minmax(0, 50px)); justify-content: center; gap: 8px; margin-bottom: 14px; }
+  .guide .gimgs .facimg { width: 100%; height: auto; aspect-ratio: 1; border: 1px solid var(--line2); }
+  .guide .gimgs .facimg img { width: 88%; height: 88%; }
+  .guide h2 { margin: 0 0 6px; font-size: 26px; font-weight: 900; letter-spacing: 1px; text-shadow: 0 0 18px rgba(63,220,212,.35); }
+  .guide p { margin: 0 auto 16px; max-width: 26em; color: var(--muted); font-size: 14px; }
+  .guide .btn { max-width: 320px; margin: 0 auto; }
+  .cols.empty { grid-template-columns: minmax(0, 1fr) !important; max-width: 560px !important; margin-top: max(16px, 8vh); }
+  .cols.empty > .col:not(:first-child) { display: none; }
+  .cols.empty > .col { grid-template-columns: minmax(0, 1fr) !important; }
+  @media (max-width: 440px) {
+    .guide .gimgs { gap: 5px; }
+    .guide .gimgs .facimg { border-radius: 10px; }
+    .guide h2 { font-size: 23px; }
+  }
+  .cols.empty .card:has(> .guide) { background: radial-gradient(420px 180px at 50% 0, rgba(63,220,212,.14), transparent 70%), var(--panel); }
+
   /* ---------- 自適應 ---------- */
   /* 小手機：縮一點邊距 */
   @media (max-width: 380px) {
@@ -329,6 +347,7 @@
   @media (min-width: 1200px) {
     #v-mat .cols { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
     #invBox { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #invBox:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }  /* 只開一台：不要空一半 */
   }
   @media (hover: hover) {
     .tabs button:not(.on):hover { background: #34363e; }
@@ -357,9 +376,9 @@
         <div class="note" id="notice" hidden></div>
         <div class="card hero" id="hero"></div>
         <div class="card" id="todo"></div>
-        <div class="card goals" id="goals"></div>
       </div>
       <div class="col">
+        <div class="card goals" id="goals"></div>
         <details class="card fold" id="f-gather"><summary>要去採<span class="right"></span></summary><div class="in"></div></details>
         <details class="card fold" id="f-max"><summary>最多能做<span class="right"></span></summary><div class="in"></div></details>
         <details class="card fold" id="f-bag"><summary>背包<span class="right"></span></summary><div class="in"></div></details>

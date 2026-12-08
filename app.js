@@ -51,6 +51,11 @@
   const facImg = F => `<span class="facimg">${img('icons/ui/fac_' + FAC_IMG[F.id] + '.png', F.short)}</span>`;
   const facW = F => img('icons/ui/w_' + FAC_W[F.id] + '.png', '');
   const flat = arrs => [].concat.apply([], arrs);
+  // 還沒資料時，畫面正中間的引導卡：設備圖、一句說明、一顆按鈕
+  const guide = (title, text, go, label) => `<div class="guide"><div class="gimgs">${FAC.map(facImg).join('')}</div>` +
+    `<h2>${title}</h2><p>${text}</p><button type="button" class="btn" data-go="${go}">${label}</button></div>`;
+  // 整頁只剩引導卡：不分左右兩欄，卡片置中
+  const setEmpty = (view, on) => { document.querySelector(`#v-${view} .cols`).classList.toggle('empty', on); };
 
   // ---------- 加工台 ----------
   const FAC = D.facilities.map(f => {
@@ -340,9 +345,13 @@
   function renderToday(R) {
     $('calcAt').textContent = state.autoNow ? '' : `試算時間：${fmt(R.now)}`;
     const facs = enabledFacs();
-    if (!facs.length || (R.results.length && !hasSchedule())) {
-      $('hero').innerHTML = `<div class="big word">${!facs.length ? '先選加工台' : '先畫上線時間'}</div>` +
-        '<button type="button" class="btn" data-go="set">去設定</button>';
+    const empty = !facs.length || (R.results.length && !hasSchedule());
+    setEmpty('result', empty);
+    $('hero').classList.toggle('hero', !empty);
+    if (empty) {
+      $('hero').innerHTML = !facs.length
+        ? guide('先選加工台', '到「設定」打開你要用的加工設備、選好目標，這裡就會告訴你什麼時候回來、每台要排什麼。', 'set', '去設定')
+        : guide('先畫上線時間', '到「設定」畫出你平常可以上線的時段，才算得出下次什麼時候要回來。', 'set', '去畫上線時間');
       ['todo', 'goals', 'f-gather', 'f-max', 'f-bag', 'f-plan'].forEach(id => { $(id).hidden = true; });
       return;
     }
@@ -709,8 +718,9 @@
   // ---------- 材料 ----------
   function renderMat() {
     const facs = enabledFacs();
+    setEmpty('mat', !facs.length);
     if (!facs.length) {
-      $('invBox').innerHTML = '<div class="card muted">先到「設定」選加工台</div>';
+      $('invBox').innerHTML = `<div class="card">${guide('先選加工台', '到「設定」打開你要用的加工設備，這裡就會列出每台要用的材料讓你填。', 'set', '去設定')}</div>`;
     } else {
       $('invBox').innerHTML = facs.map((F, i) => {
         const c = ctxOf(F);
