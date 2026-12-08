@@ -328,6 +328,12 @@
 
   /* 頁尾：作者和版權聲明，小字置中 */
   .foot { margin: 28px 0 0; text-align: center; color: var(--dim); font-size: 12px; line-height: 1.7; }
+  .foot .ch { display: inline-flex; gap: 6px; margin-left: 8px; vertical-align: middle; }
+  .foot .ch a { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; text-decoration: none; font-weight: 700;
+    color: #d8d6d0; background: #24262c; border: 1px solid var(--line2); }
+  .foot .ch svg { width: 13px; height: 13px; }
+  .foot .ch .tw svg { color: #a970ff; } .foot .ch .yt svg { color: #ff3b3b; }
+  .foot .ch a:hover { color: #fff; border-color: var(--line); }
 
   /* 斗內按鈕：固定在右下角，瑪奇M 的金色小按鈕；頁面底部多留空間，不會蓋住最後的內容 */
   .donate { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 20;
@@ -525,7 +531,7 @@
       </div>
     </div>
   </div>
-  <footer class="foot">瑪奇M 生活工坊・非官方工具・作者：山藥君<br>© 2026 山藥君　本工具免費提供，未經作者同意，不得轉載、修改後發布或販售。<br>遊戲圖示與名稱版權屬於原權利人（瑪奇Mobile）</footer>
+  <footer class="foot">瑪奇M 生活工坊・非官方工具・作者：山藥君<span class="ch"><a class="tw" href="https://www.twitch.tv/oppositaman" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.3 2 3 5.4v13.4h4.6V21h2.6l2.5-2.2h3.7L22 13.6V2H4.3Zm15.6 10.6-2.9 2.9h-4.6l-2.5 2.5v-2.5H6V3.9h13.9v8.7ZM16 7h-1.9v5H16V7Zm-5.2 0H8.9v5h1.9V7Z"/></svg>Twitch</a><a class="yt" href="https://www.youtube.com/@ShanYaoCh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15V9l5.8 3-5.8 3Z"/></svg>YouTube</a></span><br>© 2026 山藥君　本工具免費提供，未經作者同意，不得轉載、修改後發布或販售。<br>遊戲圖示與名稱版權屬於原權利人（瑪奇Mobile）</footer>
 </div>
 
 <!-- 右下角的斗內按鈕：網址填在 DONATE_URL，空的就不顯示 -->
