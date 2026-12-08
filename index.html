@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#121317">
-<title>加工排程</title>
+<title>瑪奇M 生活工坊｜加工排程・製作計算</title>
+<meta name="description" content="瑪奇Mobile 非官方生活工具：幫你排好每台加工設備、算出什麼時候回來排；也能算製作需要的總材料和負重。">
 <style>
   /* 瑪奇M 風格：深色底、細邊框圓角面板、白底分頁鈕、青色主按鈕、稀有度發光框。圖示在 icons/（從遊戲取出，不進 git；沒有也能用）。 */
   :root {
@@ -325,6 +326,9 @@
   }
   .cols.empty .card:has(> .guide) { background: radial-gradient(420px 180px at 50% 0, rgba(63,220,212,.14), transparent 70%), var(--panel); }
 
+  /* 頁尾：作者和版權聲明，小字置中 */
+  .foot { margin: 28px 0 0; text-align: center; color: var(--dim); font-size: 12px; line-height: 1.7; }
+
   /* 斗內按鈕：固定在右下角，瑪奇M 的金色小按鈕；頁面底部多留空間，不會蓋住最後的內容 */
   .donate { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 20;
     display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px 9px 12px; border-radius: 999px; text-decoration: none;
@@ -388,7 +392,7 @@
 <body>
 <div class="wrap">
   <header class="topbar">
-    <div class="titlerow"><span class="back" aria-hidden="true">‹</span><h1>加工排程</h1>
+    <div class="titlerow"><span class="back" aria-hidden="true">‹</span><h1>瑪奇M 生活工坊</h1>
       <span class="wt" id="hdrWeight" hidden><img src="icons/ui/weight.png" alt="負重" onerror="this.remove()"><span></span></span></div>
     <nav class="tabs" id="tabs">
       <button type="button" data-tab="set">① 設定</button>
@@ -521,6 +525,7 @@
       </div>
     </div>
   </div>
+  <footer class="foot">瑪奇M 生活工坊・非官方工具・作者：山藥君<br>遊戲圖示與名稱版權屬於原權利人（瑪奇Mobile）</footer>
 </div>
 
 <!-- 右下角的斗內按鈕：網址填在 DONATE_URL，空的就不顯示 -->
